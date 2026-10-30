@@ -18,6 +18,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
+import digitalProducts from '@/routes/digital-products';
 import stores from '@/routes/stores';
 import vendor from '@/routes/vendor';
 
@@ -33,11 +34,6 @@ type Props = {
 };
 
 const futureAreas = [
-    {
-        title: 'Productos',
-        description: 'Administrá tu catálogo y destacá tus productos.',
-        icon: Boxes,
-    },
     {
         title: 'Archivos',
         description: 'Gestioná los archivos de tus productos digitales.',
@@ -170,6 +166,44 @@ export default function VendorDashboard({ store }: Props) {
                                 </Link>
                             </Button>
                         </CardContent>
+                    </Card>
+                    <Card className="gap-4">
+                        <CardHeader>
+                            <div className="flex items-start justify-between gap-4">
+                                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+                                    <Boxes className="size-5 text-primary" />
+                                </div>
+                                <Badge
+                                    variant={
+                                        store.type === 'digital'
+                                            ? 'default'
+                                            : 'outline'
+                                    }
+                                >
+                                    {store.type === 'digital'
+                                        ? 'Disponible'
+                                        : 'No disponible'}
+                                </Badge>
+                            </div>
+                            <CardTitle className="mt-2">
+                                Productos digitales
+                            </CardTitle>
+                            <CardDescription>
+                                {store.type === 'digital'
+                                    ? 'Administrá tu catálogo y destacá tus productos.'
+                                    : 'Esta administración está disponible solo para tiendas digitales.'}
+                            </CardDescription>
+                        </CardHeader>
+                        {store.type === 'digital' && (
+                            <CardContent>
+                                <Button asChild>
+                                    <Link href={digitalProducts.index()}>
+                                        Administrar productos
+                                        <ArrowRight />
+                                    </Link>
+                                </Button>
+                            </CardContent>
+                        )}
                     </Card>
                 </section>
 

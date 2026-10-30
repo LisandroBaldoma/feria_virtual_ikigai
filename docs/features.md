@@ -123,19 +123,17 @@ El proveedor dispone de una sección dentro de su panel relacionada con su estad
 \#\# 7\. Gestión de productos digitales
 
 \#\#\# Descripción breve  
-Permite a los proveedores crear, editar, activar y desactivar productos digitales dentro de su tienda. Los productos pertenecen a una categoría y pueden incluir varios archivos descargables.
+Permite a los proveedores crear, editar, activar, desactivar y destacar productos digitales dentro de su propia tienda. Los productos no pertenecen a categorías y la gestión de sus archivos se realiza en una funcionalidad posterior.
 
 \#\#\# Flujo de usuario  
 1\. El proveedor accede a la administración de productos.  
 2\. Crea un nuevo producto.  
-3\. Selecciona una categoría disponible.  
-4\. Define un precio mayor a cero.  
-5\. Agrega hasta cinco archivos de los formatos permitidos.  
-6\. Activa el producto para que pueda mostrarse públicamente.  
-7\. Posteriormente puede editarlo o desactivarlo.
+3\. Define un precio mayor a cero.
+4\. Activa el producto para que pueda mostrarse públicamente.
+5\. Posteriormente puede editarlo, desactivarlo o seleccionarlo como destacado.
 
 \#\#\# Descripción general de la interfaz de usuario  
-El proveedor ve un listado de sus productos y controles para crearlos o modificarlos. Durante la edición puede seleccionar la categoría, gestionar archivos, consultar el estado del producto y cambiarlo entre activo e inactivo.
+El proveedor ve un listado de sus productos y controles para crearlos o modificarlos. Durante la edición consulta el estado y la condición de destacado, y puede cambiar el producto entre activo e inactivo. Los archivos se gestionan en una funcionalidad posterior.
 
 \---
 
