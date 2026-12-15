@@ -101,20 +101,29 @@ El dueño dispone de una sección de administración de categorías. Los proveed
 
 \---
 
-\#\# 6\. Verificación del proveedor para recibir pagos
+\#\# 6\. Configuración de medios de cobro y publicación de tiendas
 
 \#\#\# Descripción breve  
-Los proveedores deben completar el proceso de verificación requerido por  Connect antes de que su tienda esté disponible públicamente para realizar compras y antes de poder recibir ingresos.
+Los proveedores pueden habilitar Mercado Libre para recibir pagos o configurar
+un alias para aceptar transferencias. Una tienda tiene un medio de cobro
+configurado cuando cumple una de esas alternativas. Solo será visible
+públicamente cuando, además, el dueño de la plataforma la apruebe y no esté
+suspendida ni desactivada.
 
 \#\#\# Flujo de usuario  
-1\. El proveedor accede desde su panel al proceso de verificación.  
-2\. Completa la información requerida por  Connect.  
-3\.  Connect determina si la cuenta está habilitada para recibir pagos.  
-4\. Cuando la cuenta queda habilitada, el proveedor se considera verificado.  
-5\. La tienda puede aparecer públicamente para los compradores.
+1\. El proveedor accede desde su panel a la configuración de cobros.
+2\. Habilita Mercado Libre o configura un alias para transferencias.
+3\. La tienda queda habilitada para recibir cobros por el medio configurado.
+4\. El dueño de la plataforma aprueba la tienda.
+5\. La tienda puede aparecer públicamente para los compradores si no está
+   suspendida ni desactivada.
 
 \#\#\# Descripción general de la interfaz de usuario  
-El proveedor dispone de una sección dentro de su panel relacionada con su estado de verificación y el proceso necesario para recibir pagos. Mientras la verificación no esté completada, su tienda no se muestra como disponible para compradores.
+El proveedor dispone de una sección dentro de su panel para configurar sus
+medios de cobro. La transferencia requiere un alias; los datos adicionales para
+coordinar comprobantes se definirán posteriormente. La interfaz informa que la
+configuración de cobros no publica por sí sola la tienda: también requiere
+aprobación administrativa.
 
 \---
 
