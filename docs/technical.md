@@ -152,11 +152,19 @@ Los siguientes puntos no pueden derivarse de la especificación funcional ni de 
 
 \- Qué modalidad concreta de integración de Mercado Libre API se utilizará.  
 \- Cómo se realizará técnicamente la distribución de ingresos entre plataforma y proveedor.  
-\- Qué estrategia se utilizará para sincronizar los estados de pagos y cuentas Connect con la aplicación.  
+\- Qué estrategia se utilizará para sincronizar los estados de pagos y de las
+  cuentas de Mercado Libre con la aplicación.
 \- Cómo se manejarán confirmaciones tardías o duplicadas de Mercado Libre.  
 \- Qué estados internos representarán un pago pendiente, fallido o completado.  
 \- Qué estados internos representarán el proceso de verificación de un proveedor.  
 \- Cómo se recuperará la aplicación si Mercado Libre confirma un pago pero la aplicación falla antes de procesarlo completamente.
+
+\#\#\# Transferencias
+
+\- Qué datos adicionales, además del alias, se solicitarán al proveedor para
+  coordinar comprobantes de transferencia.
+\- Qué mecanismo utilizará el comprador para presentar el comprobante al
+  proveedor.
 
 \#\#\# Autenticación con Google
 
@@ -181,6 +189,9 @@ Los siguientes puntos no pueden derivarse de la especificación funcional ni de 
 \- Qué conjunto exacto de estados técnicos representará un pedido.  
 \- Qué conjunto exacto de estados técnicos representará una reseña pendiente de moderación.  
 \- Cómo se representarán los cambios de disponibilidad derivados del estado de Mercado Libre API.
+\- Cómo se representará la habilitación de cobro de una tienda cuando tenga
+  Mercado Libre habilitado o un alias para transferencias, y cómo se combinará
+  con la aprobación administrativa para determinar su visibilidad pública.
 
 \#\#\# Historial de compras
 

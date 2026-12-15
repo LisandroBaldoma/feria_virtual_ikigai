@@ -15,7 +15,8 @@ información pública básica desde un espacio privado.
 - El tipo de tienda será físico o digital y no podrá modificarse después de su
   creación.
 - La tienda se crea sin aprobación previa, pero no queda disponible
-  públicamente hasta que el dueño de la plataforma la apruebe.
+  públicamente hasta que tenga un medio de cobro configurado y el dueño de la
+  plataforma la apruebe.
 - El proveedor puede editar posteriormente el título, la descripción y la
   imagen de perfil de su propia tienda.
 - El proveedor solo puede consultar y modificar su propia tienda.
@@ -36,7 +37,9 @@ información pública básica desde un espacio privado.
   uso.
 - El subdominio y el tipo de tienda son permanentes después de la creación.
 - La tienda conserva un estado que impide su publicación hasta la aprobación
-  administrativa definida en funcionalidades posteriores.
+  administrativa definida en funcionalidades posteriores. La publicación
+  también requerirá un medio de cobro configurado: Mercado Libre habilitado o
+  un alias para transferencias.
 
 ## Interfaz
 

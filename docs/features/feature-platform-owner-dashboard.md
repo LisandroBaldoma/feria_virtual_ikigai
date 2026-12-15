@@ -37,8 +37,9 @@ pueda supervisar el marketplace y administrar recursos de cualquier tienda.
   a la tienda asociada a su propia cuenta.
 - Las categorías son recursos globales administrados por el dueño y se
   asignan a tiendas, no a productos.
-- Una tienda podrá publicarse únicamente cuando reciba aprobación
-  administrativa; las acciones de aprobación, suspensión y desactivación se
+- Una tienda podrá publicarse únicamente cuando tenga un medio de cobro
+  configurado, reciba aprobación administrativa y no esté suspendida ni
+  desactivada. Las acciones de aprobación, suspensión y desactivación se
   implementarán en una etapa posterior.
 - Las suscripciones disponibles son mensual y anual, y sus pagos requieren
   verificación manual del dueño.

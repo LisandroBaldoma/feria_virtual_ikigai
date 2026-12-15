@@ -59,7 +59,8 @@ Podrá:
 - Completar opcionalmente la integración requerida por Andreani para ofrecer envíos a domicilio.  
 - Configurar para su tienda los métodos de entrega disponibles para productos físicos.  
 - Configurar un único punto de retiro propio.  
-- Configurar un alias y un número de teléfono para recibir transferencias y comprobantes.  
+- Configurar un alias para recibir transferencias. Los datos adicionales para
+  coordinar comprobantes se definirán posteriormente.
 - Crear, editar, activar o desactivar únicamente productos correspondientes al tipo definido para su tienda.  
 - Asociar uno o varios archivos con cada producto digital.  
 - Asociar imágenes con los productos físicos.  
@@ -113,19 +114,25 @@ Cada tienda tendrá:
 - Configuración de medios de pago.  
 - Configuración de métodos de entrega para productos físicos.  
 - Un único punto de retiro propio, cuando corresponda.  
-- Un alias y un número de teléfono para pagos mediante transferencia.
+- Un alias para pagos mediante transferencia. Los datos adicionales para
+  coordinar comprobantes se definirán posteriormente.
 
 Si el subdominio solicitado ya está ocupado, el proveedor deberá elegir otro.
 
 Una tienda no requerirá aprobación previa del dueño de la plataforma para ser creada.
 
-Una tienda requerirá aprobación previa del dueño de la plataforma para ser publicada. La aprobación administrativa será la única condición necesaria para su publicación.
+Una tienda requerirá aprobación previa del dueño de la plataforma para ser
+publicada. Además, deberá tener configurado al menos un medio de cobro: Mercado
+Libre habilitado o un alias para transferencias. La aprobación administrativa
+autoriza su publicación, pero no sustituye la configuración de un medio de
+cobro.
 
 Al crear la tienda, el proveedor deberá elegir si será una tienda física o una tienda digital. Esta elección será permanente y no podrá modificarse posteriormente.
 
 La integración con Mercado Libre y la integración con Andreani serán opcionales y habilitarán únicamente los medios de pago o entrega correspondientes.
 
-Una tienda aprobada que no tenga Mercado Libre habilitado podrá realizar ventas mediante transferencia.
+Una tienda aprobada que no tenga Mercado Libre habilitado podrá realizar ventas
+mediante transferencia si tiene configurado un alias.
 
 El dueño de la plataforma podrá suspender o desactivar una tienda.
 
@@ -306,9 +313,13 @@ Un pedido pagado mediante Mercado Libre se considerará confirmado después de q
 
 ### 9.2 Transferencia
 
-Cada proveedor configurará un alias y un número de teléfono.
+Cada proveedor configurará un alias. Los datos adicionales para coordinar el
+envío de comprobantes se definirán posteriormente.
 
-Cuando el comprador seleccione transferencia como medio de pago, el checkout mostrará el alias y el número de teléfono de la tienda e indicará que el comprador deberá realizar la transferencia y enviar el comprobante al número informado.
+Cuando el comprador seleccione transferencia como medio de pago, el checkout
+mostrará el alias de la tienda e indicará que deberá realizar la transferencia.
+Los datos y el mecanismo para coordinar el comprobante se definirán
+posteriormente.
 
 El proveedor verificará manualmente el comprobante y aprobará el pago.
 
@@ -438,7 +449,8 @@ Desde este panel podrá administrar:
 - Los productos que desea destacar.  
 - Sus ventas y pedidos.  
 - La confirmación o cancelación de pedidos pendientes de transferencia.  
-- Su alias y número de teléfono para transferencias.  
+- Su alias para transferencias. Los datos adicionales para coordinar
+  comprobantes se definirán posteriormente.
 - Los métodos de entrega de su tienda, cuando sea física.  
 - Su único punto de retiro, cuando la tienda sea física.  
 - Su proceso opcional para habilitar pagos mediante Mercado Libre.  
@@ -502,12 +514,16 @@ La suspensión por vencimiento de suscripción no eliminará la tienda, sus prod
 2. Cada proveedor podrá administrar una sola tienda.  
 3. Cada tienda utilizará un subdominio único y permanente.  
 4. Si un subdominio ya está ocupado, deberá elegirse otro.  
-5. Una tienda podrá crearse sin aprobación, pero necesitará aprobación del dueño de la plataforma para publicarse.  
+5. Una tienda podrá crearse sin aprobación, pero necesitará la aprobación del
+   dueño de la plataforma y al menos un medio de cobro configurado para
+   publicarse.
 6. Al crear su tienda, el proveedor deberá definir si será una tienda física o una tienda digital.  
 7. El tipo de tienda será permanente y no podrá modificarse después de su creación.  
 8. Una tienda física solo podrá crear y comercializar productos físicos.  
 9. Una tienda digital solo podrá crear y comercializar productos digitales.  
-10. Mercado Libre y Andreani serán integraciones opcionales y no condicionarán la publicación de la tienda.  
+10. Mercado Libre y Andreani serán integraciones opcionales. Mercado Libre no
+    condicionará la publicación si la tienda tiene un alias para
+    transferencias.
 11. Andreani estará disponible únicamente para tiendas físicas.  
 12. El dueño de la plataforma podrá suspender o desactivar tiendas.  
 13. Cada proveedor administrará únicamente la información de su tienda.  
@@ -526,7 +542,8 @@ La suspensión por vencimiento de suscripción no eliminará la tienda, sus prod
 26. Los precios, la disponibilidad y el stock, cuando corresponda, se validarán antes del checkout.  
 27. El checkout podrá realizarse mediante Mercado Libre, cuando esté habilitado, o transferencia.  
 28. La plataforma manejará una sola moneda.  
-29. Para transferencias, cada proveedor configurará un alias y un número de teléfono.  
+29. Para transferencias, cada proveedor configurará un alias. Los datos
+    adicionales para coordinar comprobantes se definirán posteriormente.
 30. Los pedidos por transferencia permanecerán pendientes hasta su confirmación o cancelación manual por el proveedor.  
 31. En tiendas físicas, el stock de pedidos por transferencia permanecerá reservado indefinidamente mientras el pedido esté pendiente.  
 32. El stock se descontará definitivamente cuando el pago quede confirmado.  
@@ -620,7 +637,8 @@ El producto cumplirá su objetivo principal cuando:
 - Un usuario pueda crear una sola tienda.  
 - La tienda pueda operar desde un subdominio único y permanente.  
 - El dueño de la plataforma pueda aprobar una tienda para su publicación.  
-- Una tienda aprobada pueda vender mediante transferencia sin depender de Mercado Libre.  
+- Una tienda aprobada y con un alias configurado pueda vender mediante
+  transferencia sin depender de Mercado Libre.
 - Un proveedor pueda habilitar opcionalmente Mercado Libre como medio de pago.  
 - Un proveedor con tienda física pueda habilitar opcionalmente Andreani como método de envío.  
 - El proveedor pueda definir al crear su tienda si comercializará productos físicos o productos digitales.  

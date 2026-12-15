@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\CompleteRegistrationController;
 use App\Http\Controllers\Auth\GoogleAuthenticationController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DigitalProductController;
 use App\Http\Controllers\PlatformOwnerDashboardController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\VendorDashboardController;
@@ -44,6 +45,10 @@ Route::middleware(['auth', 'can:view-platform-owner-dashboard'])->group(function
 Route::middleware(['auth', EnsureProfileIsComplete::class])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
     Route::get('panel-proveedor', VendorDashboardController::class)->name('vendor.dashboard');
+    Route::resource('panel-proveedor/productos-digitales', DigitalProductController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update'])
+        ->parameters(['productos-digitales' => 'product'])
+        ->names('digital-products');
 
     Route::get('mi-tienda/crear', [StoreController::class, 'create'])->name('stores.create');
     Route::post('mi-tienda', [StoreController::class, 'store'])->name('stores.store');

@@ -23,8 +23,9 @@ pertenecen.
 - Gestión de productos físicos o digitales, archivos, imágenes, stock y
   productos destacados.
 - Consulta o administración de ventas, pedidos y transferencias.
-- Configuración de alias, teléfono, métodos de entrega, punto de retiro,
-  Mercado Libre o Andreani.
+- Configuración de alias, métodos de entrega, punto de retiro, Mercado Libre o
+  Andreani. Los datos adicionales para coordinar comprobantes de transferencia
+  permanecen pendientes de definición.
 - Implementación de aprobación administrativa, suscripciones o suspensión de
   tiendas.
 - Integraciones externas y el proceso de verificación para recibir pagos.
@@ -35,8 +36,10 @@ pertenecen.
 - El panel no se habilita para una cuenta que todavía no creó una tienda.
 - El tipo y subdominio de tienda se muestran como valores permanentes, sin
   controles de edición.
-- El estado de publicación se deriva de `approved_at`: pendiente cuando es
-  nulo y aprobado cuando tiene valor.
+- La aprobación administrativa se deriva de `approved_at`: pendiente cuando es
+  nulo y aprobada cuando tiene valor. La visibilidad pública futura también
+  requerirá un medio de cobro configurado y que la tienda no esté suspendida ni
+  desactivada.
 
 ## Interfaz
 
