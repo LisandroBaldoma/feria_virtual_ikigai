@@ -1,5 +1,12 @@
 import { Head, Link } from '@inertiajs/react';
-import { Boxes, CircleCheck, CircleOff, Plus, Star } from 'lucide-react';
+import {
+    Boxes,
+    CircleCheck,
+    CircleOff,
+    Paperclip,
+    Plus,
+    Star,
+} from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,6 +19,7 @@ type DigitalProduct = {
     price_in_cents: number;
     is_active: boolean;
     is_featured: boolean;
+    files_count: number;
 };
 
 type Props = {
@@ -133,6 +141,13 @@ export default function DigitalProductsIndex({
                                             Destacado
                                         </Badge>
                                     )}
+                                    <Badge variant="outline">
+                                        <Paperclip />
+                                        {product.files_count}{' '}
+                                        {product.files_count === 1
+                                            ? 'archivo'
+                                            : 'archivos'}
+                                    </Badge>
                                     <Button variant="outline" size="sm" asChild>
                                         <Link
                                             href={digitalProducts.edit(

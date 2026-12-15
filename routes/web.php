@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\CompleteRegistrationController;
 use App\Http\Controllers\Auth\GoogleAuthenticationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DigitalProductController;
+use App\Http\Controllers\DigitalProductFileController;
 use App\Http\Controllers\PlatformOwnerDashboardController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\VendorDashboardController;
@@ -49,6 +50,10 @@ Route::middleware(['auth', EnsureProfileIsComplete::class])->group(function () {
         ->only(['index', 'create', 'store', 'edit', 'update'])
         ->parameters(['productos-digitales' => 'product'])
         ->names('digital-products');
+    Route::resource('panel-proveedor/productos-digitales/{product}/archivos', DigitalProductFileController::class)
+        ->only(['store', 'update', 'destroy'])
+        ->parameters(['archivos' => 'file'])
+        ->names('digital-product-files');
 
     Route::get('mi-tienda/crear', [StoreController::class, 'create'])->name('stores.create');
     Route::post('mi-tienda', [StoreController::class, 'store'])->name('stores.store');
