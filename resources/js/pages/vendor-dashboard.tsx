@@ -6,8 +6,8 @@ import {
     CircleCheck,
     Clock3,
     FileText,
+    Landmark,
     Settings,
-    ShieldCheck,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import digitalProducts from '@/routes/digital-products';
+import paymentMethods from '@/routes/payment-methods';
 import physicalProducts from '@/routes/physical-products';
 import stores from '@/routes/stores';
 import vendor from '@/routes/vendor';
@@ -30,6 +31,10 @@ type Props = {
         type: 'physical' | 'digital';
         category: string;
         isApproved: boolean;
+        hasPaymentMethod: boolean;
+        isSuspended: boolean;
+        isDeactivated: boolean;
+        isPublishable: boolean;
         profileImageUrl: string | null;
     };
 };
@@ -40,12 +45,29 @@ const futureAreas = [
         description: 'Consultá pedidos, cobros y ventas de tu tienda.',
         icon: FileText,
     },
-    {
-        title: 'Verificación de pagos',
-        description: 'Habilitá los medios de pago disponibles para tu tienda.',
-        icon: ShieldCheck,
-    },
 ];
+
+function publicationStatus(store: Props['store']): string {
+    if (store.isDeactivated) {
+        return 'Tienda desactivada';
+    }
+
+    if (store.isSuspended) {
+        return 'Tienda suspendida';
+    }
+
+    if (store.isPublishable) {
+        return 'Lista para publicación';
+    }
+
+    if (!store.hasPaymentMethod) {
+        return 'Falta configurar cobros';
+    }
+
+    return store.isApproved
+        ? 'Pendiente de publicación'
+        : 'Pendiente de aprobación';
+}
 
 export default function VendorDashboard({ store }: Props) {
     const storeType =
@@ -85,18 +107,18 @@ export default function VendorDashboard({ store }: Props) {
                             </div>
                             <Badge
                                 variant={
-                                    store.isApproved ? 'secondary' : 'outline'
+                                    store.isPublishable
+                                        ? 'secondary'
+                                        : 'outline'
                                 }
                                 className="border-primary-foreground/35 text-primary-foreground"
                             >
-                                {store.isApproved ? (
+                                {store.isPublishable ? (
                                     <CircleCheck />
                                 ) : (
                                     <Clock3 />
                                 )}
-                                {store.isApproved
-                                    ? 'Tienda aprobada'
-                                    : 'Pendiente de aprobación'}
+                                {publicationStatus(store)}
                             </Badge>
                         </div>
                     </div>
@@ -119,18 +141,19 @@ export default function VendorDashboard({ store }: Props) {
                                 Publicación
                             </p>
                             <p className="mt-1 font-medium">
-                                {store.isApproved
-                                    ? 'Visible para compradores'
+                                {store.isPublishable
+                                    ? 'Lista para compradores'
                                     : 'Aún no pública'}
                             </p>
                         </div>
                     </div>
                 </section>
 
-                {!store.isApproved && (
-                    <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-4 text-sm text-amber-950 dark:text-amber-200">
-                        Tu tienda fue creada correctamente. Estará disponible
-                        públicamente cuando sea aprobada por la plataforma.
+                {!store.isPublishable && (
+                    <div className="text-foreground rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-4 text-sm">
+                        {publicationStatus(store)}. Tu tienda será pública
+                        cuando tenga un alias configurado, sea aprobada y no
+                        esté suspendida ni desactivada.
                     </div>
                 )}
 
@@ -158,6 +181,31 @@ export default function VendorDashboard({ store }: Props) {
                             <Button asChild>
                                 <Link href={stores.edit()}>
                                     Administrar tienda
+                                    <ArrowRight />
+                                </Link>
+                            </Button>
+                        </CardContent>
+                    </Card>
+                    <Card className="gap-4">
+                        <CardHeader>
+                            <div className="flex items-start justify-between gap-4">
+                                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+                                    <Landmark className="size-5 text-primary" />
+                                </div>
+                                <Badge>Disponible</Badge>
+                            </div>
+                            <CardTitle className="mt-2">
+                                Cobros y publicación
+                            </CardTitle>
+                            <CardDescription>
+                                Configurá tu alias de transferencia y consultá
+                                el estado de publicación de tu tienda.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Button asChild>
+                                <Link href={paymentMethods.edit()}>
+                                    Configurar cobros
                                     <ArrowRight />
                                 </Link>
                             </Button>

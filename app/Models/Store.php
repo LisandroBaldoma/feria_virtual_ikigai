@@ -20,6 +20,7 @@ class Store extends Model
         'subdomain',
         'type',
         'profile_image_path',
+        'transfer_alias',
     ];
 
     /**
@@ -29,7 +30,22 @@ class Store extends Model
     {
         return [
             'approved_at' => 'datetime',
+            'suspended_at' => 'datetime',
+            'deactivated_at' => 'datetime',
         ];
+    }
+
+    public function hasPaymentMethod(): bool
+    {
+        return filled($this->transfer_alias);
+    }
+
+    public function isPublishable(): bool
+    {
+        return $this->approved_at !== null
+            && $this->hasPaymentMethod()
+            && $this->suspended_at === null
+            && $this->deactivated_at === null;
     }
 
     public function category(): BelongsTo
