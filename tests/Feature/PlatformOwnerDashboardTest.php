@@ -5,6 +5,10 @@ use App\Models\Store;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
+test('the platform owner dashboard uses the admin route prefix', function () {
+    expect(route('owner.dashboard'))->toBe(url('admin/panel-plataforma'));
+});
+
 test('guests are redirected to login when visiting the platform owner dashboard', function () {
     $this->get(route('owner.dashboard'))
         ->assertRedirect(route('login'));

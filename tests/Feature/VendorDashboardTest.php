@@ -19,6 +19,7 @@ test('a provider sees only their store in the vendor dashboard', function () {
     $store = Store::factory()->create([
         'title' => 'Taller propio',
         'subdomain' => 'taller-propio',
+        'type' => 'digital',
         'approved_at' => now(),
     ]);
     $otherStore = Store::factory()->create(['title' => 'Tienda ajena']);
@@ -29,6 +30,7 @@ test('a provider sees only their store in the vendor dashboard', function () {
             ->component('vendor-dashboard')
             ->where('store.title', 'Taller propio')
             ->where('store.subdomain', 'taller-propio')
+            ->where('store.type', 'digital')
             ->where('store.isApproved', true)
             ->missing('store.user_id')
             ->where('store.title', fn (string $title) => $title !== $otherStore->title)

@@ -5,6 +5,10 @@ use App\Models\Store;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
+test('category management uses the admin route prefix', function () {
+    expect(route('categories.index'))->toBe(url('admin/panel-plataforma/categorias'));
+});
+
 test('guests are redirected to login when managing categories', function () {
     $this->get(route('categories.index'))
         ->assertRedirect(route('login'));

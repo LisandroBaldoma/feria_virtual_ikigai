@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { Crown, LogOut, Settings } from 'lucide-react';
+import { LogOut, Settings } from 'lucide-react';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -9,7 +9,6 @@ import {
 import { UserInfo } from '@/components/user-info';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
-import owner from '@/routes/owner';
 import { edit } from '@/routes/profile';
 import type { User } from '@/types';
 
@@ -34,19 +33,6 @@ export function UserMenuContent({ user }: Props) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-                {user.is_platform_owner && (
-                    <DropdownMenuItem asChild>
-                        <Link
-                            className="block w-full cursor-pointer"
-                            href={owner.dashboard()}
-                            prefetch
-                            onClick={cleanup}
-                        >
-                            <Crown className="mr-2" />
-                            Panel de la plataforma
-                        </Link>
-                    </DropdownMenuItem>
-                )}
                 <DropdownMenuItem asChild>
                     <Link
                         className="block w-full cursor-pointer"
