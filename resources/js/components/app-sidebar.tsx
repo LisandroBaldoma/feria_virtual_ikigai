@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import categories from '@/routes/categories';
 import owner from '@/routes/owner';
+import platformStores from '@/routes/platform-stores';
 import vendor from '@/routes/vendor';
 import type { NavItem } from '@/types';
 
@@ -32,6 +33,11 @@ export function AppSidebar() {
                       title: 'Categorías',
                       href: categories.index(),
                       icon: Tags,
+                  },
+                  {
+                      title: 'Tiendas',
+                      href: platformStores.index(),
+                      icon: Store,
                   },
               ]
             : []),

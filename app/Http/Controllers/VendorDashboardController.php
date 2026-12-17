@@ -25,6 +25,10 @@ class VendorDashboardController extends Controller
                 'type' => $store->type,
                 'category' => $store->category->name,
                 'isApproved' => $store->approved_at !== null,
+                'hasPaymentMethod' => $store->hasPaymentMethod(),
+                'isSuspended' => $store->suspended_at !== null,
+                'isDeactivated' => $store->deactivated_at !== null,
+                'isPublishable' => $store->isPublishable(),
                 'profileImageUrl' => $store->profile_image_path === null
                     ? null
                     : Storage::disk('public')->url($store->profile_image_path),

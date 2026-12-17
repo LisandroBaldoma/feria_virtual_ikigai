@@ -8,7 +8,10 @@ use App\Http\Controllers\DigitalProductFileController;
 use App\Http\Controllers\PhysicalProductController;
 use App\Http\Controllers\PhysicalProductImageController;
 use App\Http\Controllers\PlatformOwnerDashboardController;
+use App\Http\Controllers\PlatformStoreController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\StorePaymentMethodController;
+use App\Http\Controllers\StorePublicationController;
 use App\Http\Controllers\VendorDashboardController;
 use App\Http\Middleware\EnsureProfileIsComplete;
 use Illuminate\Support\Facades\Route;
@@ -45,11 +48,19 @@ Route::prefix('admin')
             ->only(['index', 'store', 'update', 'destroy'])
             ->parameters(['categorias' => 'category'])
             ->names('categories');
+        Route::get('panel-plataforma/tiendas', PlatformStoreController::class)->name('platform-stores.index');
+        Route::post('panel-plataforma/tiendas/{store}/aprobar', [StorePublicationController::class, 'approve'])->name('platform-stores.approve');
+        Route::post('panel-plataforma/tiendas/{store}/suspender', [StorePublicationController::class, 'suspend'])->name('platform-stores.suspend');
+        Route::post('panel-plataforma/tiendas/{store}/reactivar', [StorePublicationController::class, 'restore'])->name('platform-stores.restore');
+        Route::post('panel-plataforma/tiendas/{store}/desactivar', [StorePublicationController::class, 'deactivate'])->name('platform-stores.deactivate');
+        Route::post('panel-plataforma/tiendas/{store}/activar', [StorePublicationController::class, 'activate'])->name('platform-stores.activate');
     });
 
 Route::middleware(['auth', EnsureProfileIsComplete::class])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
     Route::get('panel-proveedor', VendorDashboardController::class)->name('vendor.dashboard');
+    Route::get('panel-proveedor/cobros', [StorePaymentMethodController::class, 'edit'])->name('payment-methods.edit');
+    Route::patch('panel-proveedor/cobros', [StorePaymentMethodController::class, 'update'])->name('payment-methods.update');
     Route::resource('panel-proveedor/productos-digitales', DigitalProductController::class)
         ->only(['index', 'create', 'store', 'edit', 'update'])
         ->parameters(['productos-digitales' => 'product'])

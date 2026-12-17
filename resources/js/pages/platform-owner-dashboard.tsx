@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/card';
 import categories from '@/routes/categories';
 import owner from '@/routes/owner';
+import platformStores from '@/routes/platform-stores';
 
 type Props = {
     overview: {
@@ -32,11 +33,6 @@ type Props = {
 };
 
 const futureAreas = [
-    {
-        title: 'Tiendas y proveedores',
-        description: 'Revisá, aprobá y administrá las tiendas del marketplace.',
-        icon: Store,
-    },
     {
         title: 'Pedidos',
         description:
@@ -157,6 +153,30 @@ export default function PlatformOwnerDashboard({ overview }: Props) {
                                 <Button asChild>
                                     <Link href={categories.index()}>
                                         Administrar categorías
+                                    </Link>
+                                </Button>
+                            </CardContent>
+                        </Card>
+                        <Card className="gap-4">
+                            <CardHeader>
+                                <div className="flex items-start justify-between gap-4">
+                                    <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+                                        <Store className="size-5 text-primary" />
+                                    </div>
+                                    <Badge>Disponible</Badge>
+                                </div>
+                                <CardTitle className="mt-2">
+                                    Tiendas y publicación
+                                </CardTitle>
+                                <CardDescription>
+                                    Revisá los cobros y administrá el estado de
+                                    publicación de las tiendas.
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Button asChild>
+                                    <Link href={platformStores.index()}>
+                                        Administrar tiendas
                                     </Link>
                                 </Button>
                             </CardContent>
