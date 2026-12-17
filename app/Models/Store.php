@@ -46,4 +46,9 @@ class Store extends Model
     {
         return $this->hasMany(DigitalProduct::class);
     }
+
+    public function physicalProducts(): HasMany
+    {
+        return $this->hasMany(PhysicalProduct::class);
+    }
 }

@@ -19,6 +19,7 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import digitalProducts from '@/routes/digital-products';
+import physicalProducts from '@/routes/physical-products';
 import stores from '@/routes/stores';
 import vendor from '@/routes/vendor';
 
@@ -168,37 +169,33 @@ export default function VendorDashboard({ store }: Props) {
                                 <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
                                     <Boxes className="size-5 text-primary" />
                                 </div>
-                                <Badge
-                                    variant={
-                                        store.type === 'digital'
-                                            ? 'default'
-                                            : 'outline'
-                                    }
-                                >
-                                    {store.type === 'digital'
-                                        ? 'Disponible'
-                                        : 'No disponible'}
-                                </Badge>
+                                <Badge>Disponible</Badge>
                             </div>
                             <CardTitle className="mt-2">
-                                Productos digitales
+                                {store.type === 'digital'
+                                    ? 'Productos digitales'
+                                    : 'Productos físicos'}
                             </CardTitle>
                             <CardDescription>
                                 {store.type === 'digital'
                                     ? 'Administrá tu catálogo y destacá tus productos.'
-                                    : 'Esta administración está disponible solo para tiendas digitales.'}
+                                    : 'Administrá tu catálogo, stock e imágenes de publicación.'}
                             </CardDescription>
                         </CardHeader>
-                        {store.type === 'digital' && (
-                            <CardContent>
-                                <Button asChild>
-                                    <Link href={digitalProducts.index()}>
-                                        Administrar productos
-                                        <ArrowRight />
-                                    </Link>
-                                </Button>
-                            </CardContent>
-                        )}
+                        <CardContent>
+                            <Button asChild>
+                                <Link
+                                    href={
+                                        store.type === 'digital'
+                                            ? digitalProducts.index()
+                                            : physicalProducts.index()
+                                    }
+                                >
+                                    Administrar productos
+                                    <ArrowRight />
+                                </Link>
+                            </Button>
+                        </CardContent>
                     </Card>
                     {store.type === 'digital' && (
                         <Card className="gap-4">
