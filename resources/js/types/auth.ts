@@ -15,6 +15,7 @@ export type User = {
 
 export type Auth = {
     user: User;
+    is_provider: boolean;
 };
 
 export type Passkey = {

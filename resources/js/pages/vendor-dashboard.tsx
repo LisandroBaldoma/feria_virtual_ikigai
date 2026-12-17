@@ -35,11 +35,6 @@ type Props = {
 
 const futureAreas = [
     {
-        title: 'Archivos',
-        description: 'Gestioná los archivos de tus productos digitales.',
-        icon: Archive,
-    },
-    {
         title: 'Ventas',
         description: 'Consultá pedidos, cobros y ventas de tu tienda.',
         icon: FileText,
@@ -205,6 +200,31 @@ export default function VendorDashboard({ store }: Props) {
                             </CardContent>
                         )}
                     </Card>
+                    {store.type === 'digital' && (
+                        <Card className="gap-4">
+                            <CardHeader>
+                                <div className="flex items-start justify-between gap-4">
+                                    <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+                                        <Archive className="size-5 text-primary" />
+                                    </div>
+                                    <Badge>Disponible</Badge>
+                                </div>
+                                <CardTitle className="mt-2">Archivos</CardTitle>
+                                <CardDescription>
+                                    Gestioná los archivos descargables de cada
+                                    producto digital.
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Button asChild>
+                                    <Link href={digitalProducts.index()}>
+                                        Gestionar archivos
+                                        <ArrowRight />
+                                    </Link>
+                                </Button>
+                            </CardContent>
+                        </Card>
+                    )}
                 </section>
 
                 <section className="space-y-4">

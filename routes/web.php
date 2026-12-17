@@ -35,13 +35,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('complete-registration', [CompleteRegistrationController::class, 'update'])->name('registration.complete.update');
 });
 
-Route::middleware(['auth', 'can:view-platform-owner-dashboard'])->group(function () {
-    Route::get('panel-plataforma', PlatformOwnerDashboardController::class)->name('owner.dashboard');
-    Route::resource('panel-plataforma/categorias', CategoryController::class)
-        ->only(['index', 'store', 'update', 'destroy'])
-        ->parameters(['categorias' => 'category'])
-        ->names('categories');
-});
+Route::prefix('admin')
+    ->middleware(['auth', 'can:view-platform-owner-dashboard'])
+    ->group(function () {
+        Route::get('panel-plataforma', PlatformOwnerDashboardController::class)->name('owner.dashboard');
+        Route::resource('panel-plataforma/categorias', CategoryController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->parameters(['categorias' => 'category'])
+            ->names('categories');
+    });
 
 Route::middleware(['auth', EnsureProfileIsComplete::class])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
