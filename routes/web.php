@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\GoogleAuthenticationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DigitalProductController;
 use App\Http\Controllers\DigitalProductFileController;
+use App\Http\Controllers\PhysicalProductController;
+use App\Http\Controllers\PhysicalProductImageController;
 use App\Http\Controllers\PlatformOwnerDashboardController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\VendorDashboardController;
@@ -56,6 +58,14 @@ Route::middleware(['auth', EnsureProfileIsComplete::class])->group(function () {
         ->only(['store', 'update', 'destroy'])
         ->parameters(['archivos' => 'file'])
         ->names('digital-product-files');
+    Route::resource('panel-proveedor/productos-fisicos', PhysicalProductController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update'])
+        ->parameters(['productos-fisicos' => 'product'])
+        ->names('physical-products');
+    Route::resource('panel-proveedor/productos-fisicos/{product}/imagenes', PhysicalProductImageController::class)
+        ->only(['store', 'destroy'])
+        ->parameters(['imagenes' => 'image'])
+        ->names('physical-product-images');
 
     Route::get('mi-tienda/crear', [StoreController::class, 'create'])->name('stores.create');
     Route::post('mi-tienda', [StoreController::class, 'store'])->name('stores.store');
