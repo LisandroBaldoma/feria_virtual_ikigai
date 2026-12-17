@@ -31,8 +31,12 @@ class DigitalProductController extends Controller
         return Inertia::render('digital-products/index', [
             'canManageProducts' => true,
             'products' => $store->digitalProducts()
+                ->select(['id', 'name', 'price_in_cents', 'is_active', 'is_featured'])
+                ->withCount([
+                    'files as files_count' => fn ($query) => $query->whereNull('removed_at'),
+                ])
                 ->latest()
-                ->get(['id', 'name', 'price_in_cents', 'is_active', 'is_featured']),
+                ->get(),
         ]);
     }
 
@@ -75,6 +79,10 @@ class DigitalProductController extends Controller
                 'priceInCents' => $product->price_in_cents,
                 'isActive' => $product->is_active,
                 'isFeatured' => $product->is_featured,
+                'files' => $product->files()
+                    ->whereNull('removed_at')
+                    ->oldest()
+                    ->get(['id', 'original_name', 'mime_type', 'size_in_bytes']),
             ],
         ]);
     }

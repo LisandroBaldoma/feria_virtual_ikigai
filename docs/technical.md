@@ -142,10 +142,15 @@ Los siguientes puntos no pueden derivarse de la especificación funcional ni de 
 
 \#\#\# Archivos
 
-\- Qué servicio o infraestructura almacenará los archivos digitales.  
-\- Si los archivos serán almacenados localmente o en almacenamiento de objetos.  
+\- En la primera implementación, los archivos digitales se almacenarán en el
+  disco local privado de Laravel (`storage/app/private`).
+\- Para persistir cargas privadas se debe usar `App\\Support\\PrivateFileStorage`.
+  No se debe usar `UploadedFile::store()` ni `Storage::putFile()` porque en el
+  entorno local de Windows pueden resolver una ruta temporal vacía; la utilidad
+  guarda un stream abierto desde `UploadedFile::getPathname()`.
+\- Los archivos retirados de la publicación se conservarán físicamente para
+  permitir el acceso histórico de compras cuando esa funcionalidad se implemente.
 \- Cómo se protegerá técnicamente el acceso a archivos privados.  
-\- Cómo se conservarán versiones o copias históricas cuando un archivo vendido sea reemplazado o retirado.  
 \- Cómo se gestionará la eliminación física definitiva de archivos que ya no deban conservarse.
 
 \#\#\# Mercado Libre

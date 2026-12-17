@@ -6,6 +6,7 @@ use Database\Factories\DigitalProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class DigitalProduct extends Model
 {
@@ -35,5 +36,10 @@ class DigitalProduct extends Model
     public function store(): BelongsTo
     {
         return $this->belongsTo(Store::class);
+    }
+
+    public function files(): HasMany
+    {
+        return $this->hasMany(DigitalProductFile::class);
     }
 }
